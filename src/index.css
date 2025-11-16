@@ -1,0 +1,233 @@
+@import "tailwindcss";
+
+/* === BASE STYLE === */
+@layer base {
+  html { @apply transition-colors duration-300 ease-in-out; }
+  :root { color-scheme: light; }
+  .dark { color-scheme: dark; }
+}
+
+/* === VARIABEL WARNA (FIGMA) === */
+:root {
+  --primary-blue: #2563eb;
+  --primary-hover: #1e40af;
+  --text-dark: #111827;
+  --text-gray: #6b7280;
+  --border-gray: #e5e7eb;
+  --bg-gray: #f9fafb;
+}
+
+/* === LAYOUT HALAMAN === */
+html, body, #root {
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-gray);
+}
+
+/* === ANIMASI UMUM === */
+@keyframes slide-left {
+  from { transform: translateX(50px); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+.animate-slide-left { animation: slide-left 0.35s ease-out; }
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+.animate-fade-up { animation: fade-up 0.3s ease-out; }
+
+/* === SCROLLBAR === */
+.custom-scrollbar { overflow-y: auto; scroll-behavior: smooth; }
+.custom-scrollbar::-webkit-scrollbar { width: 6px; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background-color: rgba(0,0,0,.15); border-radius: 6px; }
+.custom-scrollbar::-webkit-scrollbar-thumb:hover { background-color: rgba(0,0,0,.25); }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+@media (min-width:1280px){ .custom-scrollbar { padding-right: 6px; } }
+
+/* === TRANSISI ELEMEN FORM === */
+button, input, textarea, select { @apply transition-all duration-200 ease-in-out; }
+button:hover { filter: brightness(1.05); }
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--primary-blue);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+}
+
+/* === CARD SHADOW === */
+.card-shadow { box-shadow: 0 2px 8px rgba(0,0,0,.08); transition: all .2s ease-in-out; }
+.card-shadow:hover { box-shadow: 0 4px 16px rgba(0,0,0,.12); transform: translateY(-2px); }
+
+/* === TOAST === */
+@keyframes toast-in { from { transform: translateX(100%); opacity:0; } to { transform: translateX(0); opacity:1; } }
+@keyframes toast-out{ from { transform: translateX(0);    opacity:1; } to { transform: translateX(100%); opacity:0; } }
+.toast-enter { animation: toast-in .35s ease-out forwards; }
+.toast-exit  { animation: toast-out .35s ease-in forwards; }
+.toast-wrapper { position: fixed; top:24px; right:24px; z-index:9999; display:flex; flex-direction:column; gap:10px; }
+.toast-card { @apply px-4 py-3 rounded-lg shadow-lg text-white text-sm font-medium; background-color: var(--primary-blue); display:flex; align-items:center; gap:8px; min-width:250px; justify-content:space-between; }
+.toast-success { background-color:#10b981; }
+.toast-error   { background-color:#ef4444; }
+
+/* === HILANGKAN ICON DEFAULT INPUT DATE (kalau ada input native lain) === */
+.date-input::-webkit-calendar-picker-indicator { opacity:0; display:none; }
+.date-input::-webkit-inner-spin-button,
+.date-input::-webkit-clear-button { display:none; }
+
+/* =========================================================
+   REACT-DATEPICKER OVERRIDES (FIGMA STYLE) — FINAL FIX
+   ========================================================= */
+:root .react-datepicker.figma-datepicker,
+:root .figma-datepicker {
+  border: none !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,.08) !important;
+  font-family: 'Inter', sans-serif !important;
+  width: 280px !important;
+}
+
+/* === HEADER BIRU SESUAI FIGMA === */
+:root .figma-datepicker .react-datepicker__header {
+  background-color: #2563eb !important;
+  border: none !important;
+  padding: 10px 0 !important;
+  color: #fff !important;
+  border-radius: 12px 12px 0 0 !important;
+}
+
+/* === TEKS HEADER BULAN & TAHUN === */
+:root .figma-datepicker .react-datepicker__current-month,
+:root .figma-datepicker .react-datepicker__year-read-view--selected-year,
+:root .figma-datepicker .react-datepicker__month-read-view--selected-month {
+  color: #fff !important;
+  font-weight: 500 !important;
+  font-size: 14px !important;
+  cursor: pointer !important;
+}
+
+/* === NAVIGATION PANAH PUTIH === */
+:root .figma-datepicker .react-datepicker__navigation-icon::before {
+  border-color: #fff !important;
+}
+
+/* === NAMA HARI === */
+:root .figma-datepicker .react-datepicker__day-name {
+  color: #fff !important;
+  font-size: 13px !important;
+}
+
+/* === GRID HARI === */
+:root .figma-datepicker .react-datepicker__day {
+  color: #111827 !important;
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 8px !important;
+  line-height: 34px !important;
+  margin: 1.5px !important;
+}
+:root .figma-datepicker .react-datepicker__day:hover {
+  background-color: #E5EDFF !important;
+}
+:root .figma-datepicker .react-datepicker__day--selected,
+:root .figma-datepicker .react-datepicker__day--keyboard-selected {
+  background-color: #2563eb !important;
+  color: #fff !important;
+}
+
+/* === MODE GRID BULAN & TAHUN (FIGMA STYLE) === */
+:root .figma-datepicker .react-datepicker__month-text,
+:root .figma-datepicker .react-datepicker__year-text {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: #111827 !important;
+  background: #fff !important;
+  border-radius: 8px !important;
+  padding: 10px 0 !important;
+  width: 80px !important;
+  font-size: 13px !important;
+  transition: background 0.15s ease;
+}
+:root .figma-datepicker .react-datepicker__month-text:hover,
+:root .figma-datepicker .react-datepicker__year-text:hover {
+  background-color: #E5EDFF !important;
+}
+:root .figma-datepicker .react-datepicker__month-text--keyboard-selected,
+:root .figma-datepicker .react-datepicker__year-text--keyboard-selected {
+  background-color: #2563EB !important;
+  color: #fff !important;
+}
+
+/* === GRID CONTAINER (12 bulan / 9 tahun) === */
+:root .figma-datepicker .react-datepicker__month-wrapper,
+:root .figma-datepicker .react-datepicker__year-wrapper {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 6px !important;
+  padding: 12px !important;
+}
+
+/* === HAPUS SEGITIGA ARROW === */
+:root .figma-datepicker .react-datepicker__triangle { display: none !important; }
+
+/* === DROPDOWN NATIVE (JIKA TERPAKAI) === */
+:root .figma-datepicker select {
+  display: none !important;
+}
+
+/* FIX CALENDAR AGAR MUNCUL DI ATAS TABLE */
+.react-datepicker-popper {
+  z-index: 99999 !important;
+}
+
+/* FIX CALENDAR BOX */
+.react-datepicker {
+  border: 1px solid #d1d5db !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08) !important;
+  font-size: 13px !important;
+  z-index: 99999 !important;
+  background: white !important;
+}
+
+/* HEADER */
+.react-datepicker__header {
+  background: #2563EB !important;
+  color: white !important;
+  border-bottom: none !important;
+  border-radius: 12px 12px 0 0 !important;
+}
+
+/* NAVIGATION BUTTON */
+.react-datepicker__navigation {
+  top: 12px !important;
+}
+
+.react-datepicker__navigation-icon::before {
+  border-color: white !important;
+}
+
+/* SELECTED DATE */
+.react-datepicker__day--selected,
+.react-datepicker__day--keyboard-selected {
+  background: #2563EB !important;
+  color: white !important;
+  border-radius: 8px !important;
+}
+
+/* HOVER */
+.react-datepicker__day:hover {
+  background: #DBEAFE !important;
+  border-radius: 8px !important;
+}
+
+/* MONTH DROPDOWN */
+.react-datepicker__current-month {
+  font-weight: 600;
+  font-size: 14px;
+}
